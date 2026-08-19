@@ -146,10 +146,13 @@ const login = async (req, res) => {
  * GET /api/auth/google
  */
 const googleRedirect = (req, res) => {
-  const googleClientId = process.env.GOOGLE_CLIENT_ID;
-  const redirectUri =
-    process.env.GOOGLE_CALLBACK_URL || `${req.protocol}://${req.get('host')}/api/auth/google/callback`;
-  const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+  const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+  const redirectUri = (
+    process.env.GOOGLE_CALLBACK_URL || `${req.protocol}://${req.get('host')}/api/auth/google/callback`
+  )
+    .replace(/\s+/g, '')
+    .trim();
+  const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/+$/, '').trim();
 
   // Demo fallback if Google Client ID is placeholder
   if (!googleClientId || googleClientId.includes('your-google-client-id')) {
@@ -197,7 +200,7 @@ const googleRedirect = (req, res) => {
  */
 const googleCallback = async (req, res) => {
   const { code, error } = req.query;
-  const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+  const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/+$/, '').trim();
 
   if (error) {
     return res.redirect(`${frontendUrl}/login?error=${encodeURIComponent('Google OAuth authorization denied')}`);
@@ -208,10 +211,13 @@ const googleCallback = async (req, res) => {
   }
 
   try {
-    const googleClientId = process.env.GOOGLE_CLIENT_ID;
-    const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
-    const redirectUri =
-      process.env.GOOGLE_CALLBACK_URL || `${req.protocol}://${req.get('host')}/api/auth/google/callback`;
+    const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+    const googleClientSecret = (process.env.GOOGLE_CLIENT_SECRET || '').trim();
+    const redirectUri = (
+      process.env.GOOGLE_CALLBACK_URL || `${req.protocol}://${req.get('host')}/api/auth/google/callback`
+    )
+      .replace(/\s+/g, '')
+      .trim();
 
     // 1. Exchange authorization code for access token
     const tokenResponse = await axios.post('https://oauth2.googleapis.com/token', {
