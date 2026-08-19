@@ -142,17 +142,46 @@ const login = async (req, res) => {
 };
 
 /**
+ * Clean & sanitize URL strings from environment variables
+ */
+const sanitizeUrl = (url, fallback = 'http://localhost:3000') => {
+  if (!url) return fallback;
+  let cleaned = String(url)
+    .trim()
+    .replace(/^["'=]+/, '')
+    .replace(/["']+$/, '')
+    .replace(/\s+/g, '')
+    .replace(/\/+$/, '');
+
+  if (!cleaned) return fallback;
+  if (!cleaned.startsWith('http://') && !cleaned.startsWith('https://')) {
+    cleaned = `https://${cleaned}`;
+  }
+  return cleaned;
+};
+
+/**
+ * Clean string env vars (remove leading =, quotes, whitespace)
+ */
+const sanitizeEnvString = (val) => {
+  if (!val) return '';
+  return String(val)
+    .trim()
+    .replace(/^["'=]+/, '')
+    .replace(/["']+$/, '')
+    .replace(/\s+/g, '');
+};
+
+/**
  * Initiate Google OAuth 2.0 flow
  * GET /api/auth/google
  */
 const googleRedirect = (req, res) => {
-  const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
-  const redirectUri = (
-    process.env.GOOGLE_CALLBACK_URL || `${req.protocol}://${req.get('host')}/api/auth/google/callback`
-  )
-    .replace(/\s+/g, '')
-    .trim();
-  const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/+$/, '').trim();
+  const googleClientId = sanitizeEnvString(process.env.GOOGLE_CLIENT_ID);
+  const redirectUri = process.env.GOOGLE_CALLBACK_URL
+    ? sanitizeUrl(process.env.GOOGLE_CALLBACK_URL)
+    : `${req.protocol}://${req.get('host')}/api/auth/google/callback`;
+  const frontendUrl = sanitizeUrl(process.env.FRONTEND_URL, 'http://localhost:3000');
 
   // Demo fallback if Google Client ID is placeholder
   if (!googleClientId || googleClientId.includes('your-google-client-id')) {
@@ -200,7 +229,7 @@ const googleRedirect = (req, res) => {
  */
 const googleCallback = async (req, res) => {
   const { code, error } = req.query;
-  const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/+$/, '').trim();
+  const frontendUrl = sanitizeUrl(process.env.FRONTEND_URL, 'http://localhost:3000');
 
   if (error) {
     return res.redirect(`${frontendUrl}/login?error=${encodeURIComponent('Google OAuth authorization denied')}`);
@@ -211,13 +240,11 @@ const googleCallback = async (req, res) => {
   }
 
   try {
-    const googleClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
-    const googleClientSecret = (process.env.GOOGLE_CLIENT_SECRET || '').trim();
-    const redirectUri = (
-      process.env.GOOGLE_CALLBACK_URL || `${req.protocol}://${req.get('host')}/api/auth/google/callback`
-    )
-      .replace(/\s+/g, '')
-      .trim();
+    const googleClientId = sanitizeEnvString(process.env.GOOGLE_CLIENT_ID);
+    const googleClientSecret = sanitizeEnvString(process.env.GOOGLE_CLIENT_SECRET);
+    const redirectUri = process.env.GOOGLE_CALLBACK_URL
+      ? sanitizeUrl(process.env.GOOGLE_CALLBACK_URL)
+      : `${req.protocol}://${req.get('host')}/api/auth/google/callback`;
 
     // 1. Exchange authorization code for access token
     const tokenResponse = await axios.post('https://oauth2.googleapis.com/token', {

@@ -16,7 +16,21 @@ const app = express();
 app.use(helmet());
 
 // CORS configuration
-const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+const sanitizeUrl = (url) => {
+  if (!url) return '';
+  let cleaned = String(url)
+    .trim()
+    .replace(/^["'=]+/, '')
+    .replace(/["']+$/, '')
+    .replace(/\s+/g, '')
+    .replace(/\/+$/, '');
+  if (cleaned && !cleaned.startsWith('http://') && !cleaned.startsWith('https://')) {
+    cleaned = `https://${cleaned}`;
+  }
+  return cleaned;
+};
+
+const frontendUrl = sanitizeUrl(process.env.FRONTEND_URL) || 'http://localhost:3000';
 const allowedOrigins = [
   frontendUrl,
   'http://localhost:3000',
