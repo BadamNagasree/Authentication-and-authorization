@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
+import { API_URL } from '../services/api';
 import { Play, ShieldCheck, ShieldAlert, Lock, AlertTriangle } from 'lucide-react';
-
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
 
 const RoleTestPanel = () => {
   const { token, user } = useAuth();

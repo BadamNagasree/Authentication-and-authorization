@@ -147,7 +147,8 @@ const login = async (req, res) => {
  */
 const googleRedirect = (req, res) => {
   const googleClientId = process.env.GOOGLE_CLIENT_ID;
-  const redirectUri = process.env.GOOGLE_CALLBACK_URL || 'http://localhost:5000/api/auth/google/callback';
+  const redirectUri =
+    process.env.GOOGLE_CALLBACK_URL || `${req.protocol}://${req.get('host')}/api/auth/google/callback`;
   const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
 
   // Demo fallback if Google Client ID is placeholder
@@ -209,7 +210,8 @@ const googleCallback = async (req, res) => {
   try {
     const googleClientId = process.env.GOOGLE_CLIENT_ID;
     const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
-    const redirectUri = process.env.GOOGLE_CALLBACK_URL || 'http://localhost:5000/api/auth/google/callback';
+    const redirectUri =
+      process.env.GOOGLE_CALLBACK_URL || `${req.protocol}://${req.get('host')}/api/auth/google/callback`;
 
     // 1. Exchange authorization code for access token
     const tokenResponse = await axios.post('https://oauth2.googleapis.com/token', {

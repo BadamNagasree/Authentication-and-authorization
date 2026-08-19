@@ -60,14 +60,18 @@ app.use(express.urlencoded({ extended: true }));
 
 // Apply rate limiter to auth routes
 app.use('/api/auth', authLimiter);
+app.use('/auth', authLimiter);
 
-// API Routes
+// API Routes (supports both /api/* and root /* endpoints)
 app.use('/api/auth', authRoutes);
+app.use('/auth', authRoutes);
 app.use('/api/profile', profileRoutes);
+app.use('/profile', profileRoutes);
 app.use('/api/users', userRoutes);
+app.use('/users', userRoutes);
 
 // Health check endpoint
-app.get('/api/health', (req, res) => {
+app.get(['/api/health', '/health'], (req, res) => {
   res.status(200).json({
     status: 'healthy',
     timestamp: new Date().toISOString(),
