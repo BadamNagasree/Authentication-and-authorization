@@ -1,0 +1,22 @@
+{
+  "name": "rbac-auth-fullstack-demo",
+  "version": "1.0.0",
+  "description": "Full-Stack Role-Based Access Control (RBAC) Auth Demo with Express, Supabase PostgreSQL, JWT, and Google OAuth 2.0",
+  "scripts": {
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev"
+  },
+  "keywords": [
+    "rbac",
+    "authentication",
+    "authorization",
+    "jwt",
+    "express",
+    "react",
+    "supabase",
+    "google-oauth"
+  ],
+  "author": "Antigravity Team",
+  "license": "MIT"
+}
