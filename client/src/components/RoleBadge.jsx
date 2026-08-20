@@ -21,7 +21,7 @@ const RoleBadge = ({ role }) => {
     default:
       return (
         <span className="badge-role badge-user">
-          <User size={12} /> User
+          <User size={12} /> Employee
         </span>
       );
   }

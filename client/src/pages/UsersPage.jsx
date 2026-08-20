@@ -145,7 +145,7 @@ const UsersPage = () => {
                             disabled={u.id === currentUser.id}
                             onChange={(e) => handleRoleChange(u.id, e.target.value)}
                           >
-                            <option value="user">User</option>
+                            <option value="user">Employee</option>
                             <option value="manager">Manager</option>
                             <option value="admin">Admin</option>
                           </select>

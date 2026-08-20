@@ -2,6 +2,7 @@
   "name": "rbac-auth-client",
   "version": "1.0.0",
   "private": true,
+  "proxy": "http://localhost:5000",
   "dependencies": {
     "axios": "^1.7.9",
     "lucide-react": "^0.475.0",

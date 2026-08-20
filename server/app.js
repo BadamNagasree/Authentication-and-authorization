@@ -9,6 +9,10 @@ dotenv.config();
 const authRoutes = require('./routes/auth.routes');
 const profileRoutes = require('./routes/profile.routes');
 const userRoutes = require('./routes/user.routes');
+const projectRoutes = require('./routes/project.routes');
+const taskRoutes = require('./routes/task.routes');
+const notificationRoutes = require('./routes/notification.routes');
+const chatRoutes = require('./routes/chat.routes');
 
 const app = express();
 
@@ -83,6 +87,22 @@ app.use('/api/profile', profileRoutes);
 app.use('/profile', profileRoutes);
 app.use('/api/users', userRoutes);
 app.use('/users', userRoutes);
+
+// Project routes (Manager & Admin create; Employee sees assigned)
+app.use('/api/projects', projectRoutes);
+app.use('/projects', projectRoutes);
+
+// Task routes (Manager & Admin create/assign; Employee updates own)
+app.use('/api/tasks', taskRoutes);
+app.use('/tasks', taskRoutes);
+
+// Notification routes
+app.use('/api/notifications', notificationRoutes);
+app.use('/notifications', notificationRoutes);
+
+// Chat AI routes
+app.use('/api/chat', chatRoutes);
+app.use('/chat', chatRoutes);
 
 // Health check endpoint
 app.get(['/api/health', '/health'], (req, res) => {

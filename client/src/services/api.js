@@ -1,8 +1,12 @@
 import axios from 'axios';
 
-// Normalize API URL to handle trailing slashes or missing /api automatically
+// API base URL - uses environment variable or defaults to localhost:5000/api
+// For Google OAuth redirect, we need the full server URL (not relative)
 const rawApiUrl = (process.env.REACT_APP_API_URL || 'http://localhost:5000/api').trim().replace(/\/+$/, '');
 export const API_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
+
+// Full server base URL for OAuth redirects (strips /api suffix for window.location redirects)
+export const SERVER_URL = API_URL.replace(/\/api$/, '');
 
 const api = axios.create({
   baseURL: API_URL,

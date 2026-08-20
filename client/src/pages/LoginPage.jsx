@@ -42,7 +42,9 @@ const LoginPage = () => {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = `${API_URL}/auth/google`;
+    // Use full absolute URL for OAuth redirect (not proxied, full page navigation)
+    const serverBase = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+    window.location.href = `${serverBase.replace(/\/+$/, '')}/auth/google`;
   };
 
   // Quick Demo Account Pre-fill helper
@@ -67,7 +69,7 @@ const LoginPage = () => {
           <Shield size={36} />
         </div>
         <h1 className="auth-title">Welcome Back</h1>
-        <p className="auth-subtitle">Sign in to access your role-based dashboard</p>
+        <p className="auth-subtitle">Sign in to your TeamFlow workspace</p>
       </div>
 
       <div className="glass-card">
